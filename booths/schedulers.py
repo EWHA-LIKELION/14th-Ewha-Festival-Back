@@ -1,21 +1,14 @@
 from datetime import datetime
 from django.db import connection
-from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.cron import CronTrigger
 from apscheduler.triggers.date import DateTrigger
-from django_apscheduler.jobstores import DjangoJobStore
+from utils.scheduler_instance import scheduler
 
 def start():
     from .services import BoothService
 
     if "django_apscheduler_djangojob" not in connection.introspection.table_names():
         return
-
-    scheduler = BackgroundScheduler(
-        timezone="Asia/Seoul",
-        job_defaults={"misfire_grace_time": 60},
-    )
-    scheduler.add_jobstore(DjangoJobStore(), "default")
 
     common = dict(
         replace_existing=True,
