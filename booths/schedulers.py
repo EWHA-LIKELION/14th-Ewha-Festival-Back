@@ -59,4 +59,5 @@ def start():
         name="2026.05.22.(금) 16:00 초기화",
     )
 
-    scheduler.start()
+    if not scheduler.running:
+        scheduler.start()

@@ -24,5 +24,7 @@ def start():
             logger.warning("Scheduler job already registered by another worker, skipping: %s", e)
             return
         raise
-    scheduler.start()
-    logger.info("scheduler started")
+
+    if not scheduler.running:
+        scheduler.start()
+        logger.info("scheduler started")
