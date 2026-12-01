@@ -6,7 +6,7 @@ import logging
 logger = logging.getLogger(__name__)
 
 def start():
-    from searchs.services import update_snapshot
+    from .services import update_snapshot
     from django.db import connection
 
     if "django_apscheduler_djangojob" not in connection.introspection.table_names():
