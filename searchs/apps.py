@@ -6,5 +6,5 @@ class SearchsConfig(AppConfig):
     name = 'searchs'
 
     def ready(self):
-        from utils.scheduler import start
-        start()
+        from .schedulers import SearchScheduler
+        SearchScheduler().start()
