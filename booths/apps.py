@@ -5,5 +5,5 @@ class BoothsConfig(AppConfig):
     name = 'booths'
 
     def ready(self):
-        from .scheduler import start
+        from .schedulers import start
         start()
