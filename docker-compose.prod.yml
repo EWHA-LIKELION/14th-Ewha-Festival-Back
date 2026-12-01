@@ -50,7 +50,9 @@ services:
     build: ./configs/nginx
     ports:
       - "80:80"
+      - "443:443"
     volumes:
+      - /etc/letsencrypt:/etc/letsencrypt:ro
       - static:/home/app/web/static
       - media:/home/app/web/media
       - nginx_log:/var/log/nginx
