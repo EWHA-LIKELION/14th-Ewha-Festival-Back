@@ -222,3 +222,7 @@ logs/
 # SQLite generic
 *.sqlite3
 *.sqlite3-journal
+
+# Key Pairs
+*.pem
+*.ppk
