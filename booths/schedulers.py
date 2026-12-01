@@ -2,7 +2,7 @@ from datetime import datetime
 from django.db import connection
 from apscheduler.triggers.cron import CronTrigger
 from apscheduler.triggers.date import DateTrigger
-from utils.scheduler_instance import scheduler
+from utils.abstract_schedulers import scheduler
 
 def start():
     from .services import BoothService

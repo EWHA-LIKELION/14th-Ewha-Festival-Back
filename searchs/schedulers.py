@@ -1,7 +1,7 @@
 from django.db import connection
 from apscheduler.triggers.cron import CronTrigger
 import logging
-from utils.scheduler_instance import scheduler
+from utils.abstract_schedulers import scheduler
 
 logger = logging.getLogger(__name__)
 
