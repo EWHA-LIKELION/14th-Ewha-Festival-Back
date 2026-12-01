@@ -1,3 +1,4 @@
+from django.db import connection
 from apscheduler.schedulers.background import BackgroundScheduler
 from apscheduler.triggers.cron import CronTrigger
 from django_apscheduler.jobstores import DjangoJobStore
@@ -7,10 +8,8 @@ logger = logging.getLogger(__name__)
 
 def start():
     from .services import update_snapshot
-    from django.db import connection
 
     if "django_apscheduler_djangojob" not in connection.introspection.table_names():
-        logger.warning("django_apscheduler table not found, skipping scheduler start")
         return
 
     scheduler = BackgroundScheduler()
