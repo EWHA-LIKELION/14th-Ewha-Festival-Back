@@ -136,18 +136,16 @@ celerybeat.pid
 *.sage.py
 
 # Environments
-.env.*
-!.env_example/
 .env
 .envrc
-.venv
+.env.*
 .env/
 env/
-venv/
 ENV/
 env.bak/
+.venv
+venv/
 venv.bak/
-.env.zip
 
 # Spyder project settings
 .spyderproject
@@ -224,3 +222,7 @@ logs/
 # SQLite generic
 *.sqlite3
 *.sqlite3-journal
+
+# Key Pairs
+*.pem
+*.ppk
