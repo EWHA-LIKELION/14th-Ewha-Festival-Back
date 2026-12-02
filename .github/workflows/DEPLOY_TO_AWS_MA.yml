@@ -22,7 +22,7 @@ jobs:
 
       # EC2에 접속해 원격 디렉토리 생성
       - name: create remote directory
-        uses: appleboy/ssh-action@v0.1.4
+        uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{secrets.HOST}}
           username: ubuntu
